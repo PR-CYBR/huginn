@@ -1,0 +1,39 @@
+flowchart TB
+classDef dir fill:#eef,stroke:#99c,stroke-width:1px;
+d__["huginn/"]:::dir
+f__gitignore[".gitignore"]
+f__mermaidignore[".mermaidignore"]
+d_config["config/"]:::dir
+f_config_sources_example_yaml["sources.example.yaml"]
+d_mermaid["mermaid/"]:::dir
+f_mermaid_architecture_mmd["architecture.mmd"]
+f_mermaid_bpmnish_mmd["bpmnish.mmd"]
+f_mermaid_ci_sequence_mmd["ci-sequence.mmd"]
+f_mermaid_er_mmd["er.mmd"]
+f_mermaid_flowchart_mmd["flowchart.mmd"]
+d_output["output/"]:::dir
+f_output__gitkeep[".gitkeep"]
+f_README_md["README.md"]
+f_requirements_txt["requirements.txt"]
+d_scripts["scripts/"]:::dir
+f_scripts_generate_mermaid_mjs["generate-mermaid.mjs"]
+d_src["src/"]:::dir
+f_src_huginn_py["huginn.py"]
+d__ --> f__gitignore
+d__ --> f__mermaidignore
+d__ --> d_config
+d_config --> f_config_sources_example_yaml
+d__ --> d_mermaid
+d_mermaid --> f_mermaid_architecture_mmd
+d_mermaid --> f_mermaid_bpmnish_mmd
+d_mermaid --> f_mermaid_ci_sequence_mmd
+d_mermaid --> f_mermaid_er_mmd
+d_mermaid --> f_mermaid_flowchart_mmd
+d__ --> d_output
+d_output --> f_output__gitkeep
+d__ --> f_README_md
+d__ --> f_requirements_txt
+d__ --> d_scripts
+d_scripts --> f_scripts_generate_mermaid_mjs
+d__ --> d_src
+d_src --> f_src_huginn_py
