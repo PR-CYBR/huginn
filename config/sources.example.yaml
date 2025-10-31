@@ -1,0 +1,40 @@
+# Huginn OSINT Data Sources Configuration
+# Copy this file to sources.yaml and configure your sources
+
+sources:
+  # RSS Feed Example
+  - name: "Security News Feed"
+    type: "rss"
+    url: "https://example.com/security/feed.xml"
+    enabled: true
+    description: "Example security news RSS feed"
+  
+  # API Source Example
+  - name: "Threat Intelligence API"
+    type: "api"
+    url: "https://api.example.com/threats"
+    enabled: false
+    description: "Example threat intelligence API"
+    headers:
+      Authorization: "Bearer YOUR_API_KEY_HERE"
+  
+  # Another RSS Feed Example
+  - name: "Cybersecurity Blog"
+    type: "rss"
+    url: "https://blog.example.com/feed"
+    enabled: true
+    description: "Example cybersecurity blog feed"
+
+# Global Settings
+settings:
+  # How often to check for updates (in seconds)
+  update_interval: 3600
+  
+  # Maximum items to fetch per source
+  max_items_per_source: 100
+  
+  # Output directory for collected data
+  output_directory: "output"
+  
+  # Enable/disable verbose logging
+  verbose: true
