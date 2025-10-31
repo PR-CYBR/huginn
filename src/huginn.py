@@ -11,7 +11,7 @@ import sys
 import yaml
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -96,7 +96,10 @@ class HuginnCollector:
             source_type: Type of the data source
             data: Collected data to save
         """
-        timestamp = datetime.utcnow().isoformat() + 'Z'
+        # Use single timestamp for consistency
+        now = datetime.now(timezone.utc)
+        timestamp = now.isoformat()
+        
         output_data = {
             'timestamp': timestamp,
             'source': source_name,
@@ -106,7 +109,7 @@ class HuginnCollector:
         
         # Generate filename with timestamp
         safe_name = source_name.replace(' ', '_').replace('/', '_')
-        filename = f"{safe_name}_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}.json"
+        filename = f"{safe_name}_{now.strftime('%Y%m%d_%H%M%S')}.json"
         filepath = os.path.join(self.output_dir, filename)
         
         with open(filepath, 'w') as f:
